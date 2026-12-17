@@ -53,7 +53,7 @@ export function performSkill(skill: Skill, user: Character, target: Character): 
                 user: newUser,
                 target: target,
                 messages: [
-                    `${user.name}はHPを${healed}回復した`,
+                    `${user.name} はHPを ${healed} 回復した`,
                     `${user.name} の残りMP: ${newUser.mp}`,
                 ],
             };
@@ -79,9 +79,8 @@ function chooseEnemySkill(enemy: Character): Skill {
     if (Math.random() < 0.3 && blizzard.type === "magic" && enemy.mp >= blizzard.mpCost) {
         return blizzard;
     }
-    //  ７0%→ 通常攻撃
+    //  70%→ 通常攻撃
     return { type: "attack" };
-
 }
 
 export type EnemyTurnResult = {
@@ -100,13 +99,12 @@ export function enemyTurn(enemies: Character[], hero: Character): EnemyTurnResul
             newEnemies.push(enemy);
             continue;
         }
-        const skill = chooseEnemySkill(enemy)
+        const skill = chooseEnemySkill(enemy);
         const result = performSkill(skill, enemy, currentHero);
         currentHero = result.target;
         newEnemies.push(result.user);
         messages.push(...result.messages);
     }
-
 
     return { hero: currentHero, enemies: newEnemies, messages };
 }
