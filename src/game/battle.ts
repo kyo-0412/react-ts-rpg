@@ -1,4 +1,5 @@
 import type { Character, Skill } from "./types";
+import { blizzard } from "./skills";
 
 export type ActionResult = {
     user: Character;
@@ -29,7 +30,7 @@ export function performSkill(skill: Skill, user: Character, target: Character): 
                 messages: [
                     `${user.name} の${skill.name}！ ${target.name}に${damage}のダメージ`,
                     `${target.name} の残りHP: ${newTarget.hp}`,
-                    `${user.name} の残りMP: ${user.mp}`,
+                    `${user.name} の残りMP: ${newUser.mp}`,
                 ],
             };
         }
@@ -73,24 +74,39 @@ function attackTarget(attacker: Character, target: Character): ActionResult {
     };
 }
 
-// function magicTarget(attacker: Character, target: Character): ActionResult {
-//     if (attacker.mp < skill.mpCost) {
-//         return {
-//             user: attacker,
-//             target: target,
-//             messages: [
-//                 `${attacker.name} はMPが足りない！`,
-//             ],
-//         };
-//     }
-//     const damage = attacker.magicPower;
-//     const newTarget = { ...target, hp: Math.max(0, target.hp - damage) };
-//     return {
-//         user: attacker,
-//         target: newTarget,
-//         messages: [
-//             `${attacker.name} の魔法攻撃！ ${target.name}に${damage}のダメージ`,
-//             `${target.name} の残りHP: ${newTarget.hp}`,
-//         ],
-//     };
-// }
+function chooseEnemySkill(enemy: Character): Skill {
+    // 30%→ 魔法攻撃
+    if (Math.random() < 0.3 && blizzard.type === "magic" && enemy.mp >= blizzard.mpCost) {
+        return blizzard;
+    }
+    //  ７0%→ 通常攻撃
+    return { type: "attack" };
+
+}
+
+export type EnemyTurnResult = {
+    hero: Character;
+    enemies: Character[];
+    messages: string[];
+};
+
+export function enemyTurn(enemies: Character[], hero: Character): EnemyTurnResult {
+    let currentHero = hero;
+    const newEnemies: Character[] = [];
+    const messages: string[] = [];
+
+    for (const enemy of enemies) {
+        if (enemy.hp <= 0 || currentHero.hp <= 0) {
+            newEnemies.push(enemy);
+            continue;
+        }
+        const skill = chooseEnemySkill(enemy)
+        const result = performSkill(skill, enemy, currentHero);
+        currentHero = result.target;
+        newEnemies.push(result.user);
+        messages.push(...result.messages);
+    }
+
+
+    return { hero: currentHero, enemies: newEnemies, messages };
+}
