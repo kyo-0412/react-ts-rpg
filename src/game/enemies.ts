@@ -18,10 +18,10 @@ export function parseEnemies(data: unknown): Character[] {
     }
 
     // 1. data の中から、正しい形（CharacterOptions）のものだけを取り出す
-    const filteredData = data.filter(isCharacterOptions);
+    // const filteredData = data.filter(isCharacterOptions);
     // 2. それぞれを createCharacter で Character にして返す
-    const enemies = filteredData.map(createCharacter);
-    return enemies;
-    //  ↑の簡略版↓
-    // return data.filter(isCharacterOptions).map(createCharacter);
+    // const enemies = filteredData.map(createCharacter);
+    // return enemies;
+    //  簡略版↓
+    return data.filter(isCharacterOptions).map(createCharacter);
 }
