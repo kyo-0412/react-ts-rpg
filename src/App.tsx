@@ -27,9 +27,14 @@ function App() {
     setHero(enemyResult.hero);
   }
 
+  const isWin = enemies.every((enemy) => enemy.hp <= 0);
+  const isLose = hero.hp <= 0;
+
   return (
     <main>
       <h1>React TS RPG</h1>
+      {isWin && <p>勝利！</p>}
+      {isLose && <p>全滅…</p>}
       <CharacterStatus character={hero} />
       <button onClick={() => handleSkill({ type: "attack" })}>たたかう</button>
       <button onClick={() => handleSkill(fire)}>ファイア</button>
