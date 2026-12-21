@@ -27,6 +27,11 @@ function App() {
     setHero(enemyResult.hero);
   }
 
+  function handleRestart() {
+    setHero(createHero());
+    setEnemies(createEnemies());
+  }
+
   const isWin = enemies.every((enemy) => enemy.hp <= 0);
   const isLose = hero.hp <= 0;
   const isGameOver = isWin || isLose;
@@ -39,10 +44,9 @@ function App() {
       <CharacterStatus character={hero} />
 
       <button onClick={() => handleSkill({ type: "attack" })} disabled={isGameOver}>たたかう</button>
-
       <button onClick={() => handleSkill(fire)} disabled={isGameOver}>ファイア</button>
-
       <button onClick={() => handleSkill(cure)} disabled={isGameOver}>ケアル</button>
+      {isGameOver && <button onClick={handleRestart}>もう一度遊ぶ</button>}
 
       <ul>
         {enemies.map((enemy) => (
