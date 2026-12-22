@@ -1,6 +1,7 @@
 import type { Character, Skill } from "./types";
 import { performSkill, enemyTurn } from "./battle";
-import { createHero, createEnemies } from "./characters";
+import { createHero } from "./characters";
+import { createEnemies } from "./enemies"
 
 export type GameState = {
     hero: Character;
