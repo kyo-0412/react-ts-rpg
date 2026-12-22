@@ -5,7 +5,7 @@ import { createInitialState, gameReducer } from "./game/gameReducer";
 
 function App() {
   const [state, dispatch] = useReducer(gameReducer, undefined, createInitialState);
-  const { hero, enemies } = state;
+  const { hero, enemies, log } = state;
   const isWin = enemies.every((enemy) => enemy.hp <= 0);
   const isLose = hero.hp <= 0;
   const isGameOver = isWin || isLose;
@@ -27,6 +27,12 @@ function App() {
           <li key={enemy.name}>
             <CharacterStatus character={enemy} />
           </li>
+        ))}
+      </ul>
+      <h2>バトルログ</h2>
+      <ul>
+        {log.map((message, index) => (
+          <li key={index}>{message}</li>
         ))}
       </ul>
     </main>

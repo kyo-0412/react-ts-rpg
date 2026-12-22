@@ -1,11 +1,12 @@
 import type { Character, Skill } from "./types";
 import { performSkill, enemyTurn } from "./battle";
 import { createHero } from "./characters";
-import { createEnemies } from "./enemies"
+import { createEnemies } from "./enemies";
 
 export type GameState = {
     hero: Character;
     enemies: Character[];
+    log: string[];
 };
 
 export type GameAction =
@@ -13,7 +14,7 @@ export type GameAction =
     | { type: "restart" };
 
 export function createInitialState(): GameState {
-    return { hero: createHero(), enemies: createEnemies() };
+    return { hero: createHero(), enemies: createEnemies(), log: [] };
 }
 
 export function gameReducer(state: GameState, action: GameAction): GameState {
@@ -32,7 +33,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
             const enemyResult = enemyTurn(enemiesAfterAttack, result.user);
 
             // 新しい状態を返す
-            return { hero: enemyResult.hero, enemies: enemyResult.enemies };
+            return {
+                hero: enemyResult.hero,
+                enemies: enemyResult.enemies,
+                log: [...state.log, ...result.messages, ...enemyResult.messages],
+            };
         }
         case "restart":
             return createInitialState();
