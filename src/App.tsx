@@ -2,6 +2,7 @@ import { useEffect, useReducer, useRef } from "react";
 import CharacterStatus from "./components/CharacterStatus";
 import { attack, fire, cure } from "./game/skills";
 import { createInitialState, gameReducer } from "./game/gameReducer";
+import HeroStatus from "./components/HeroStatus";
 
 function App() {
   const [state, dispatch] = useReducer(gameReducer, undefined, createInitialState);
@@ -25,8 +26,7 @@ function App() {
       <h1>勇者の冒険</h1>
       {isWin && <p>勝利！</p>}
       {isLose && <p>全滅…</p>}
-      <CharacterStatus character={hero} />
-
+      <HeroStatus hero={hero} />
       <button onClick={() => dispatch({ type: "skill", skill: attack })} disabled={isGameOver}>たたかう</button>
       <button onClick={() => dispatch({ type: "skill", skill: fire })} disabled={isGameOver}>ファイア</button>
       <button onClick={() => dispatch({ type: "skill", skill: cure })} disabled={isGameOver}>ケアル</button>
