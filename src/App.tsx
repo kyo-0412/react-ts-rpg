@@ -21,7 +21,7 @@ function App() {
   }, [log]);
 
   return (
-    <main>
+    <main className="min-h-screen bg-night font-pixel text-white p-4 md:p-6">
       <h1>勇者の冒険</h1>
       {isWin && <p>勝利！</p>}
       {isLose && <p>全滅…</p>}
