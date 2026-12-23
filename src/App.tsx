@@ -22,7 +22,7 @@ function App() {
 
   return (
     <main>
-      <h1>React TS RPG</h1>
+      <h1>勇者の冒険</h1>
       {isWin && <p>勝利！</p>}
       {isLose && <p>全滅…</p>}
       <CharacterStatus character={hero} />
