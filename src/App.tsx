@@ -1,8 +1,9 @@
 import { useEffect, useReducer, useRef } from "react";
-import CharacterStatus from "./components/CharacterStatus";
+// import CharacterStatus from "./components/CharacterStatus";
 import { attack, fire, cure } from "./game/skills";
 import { createInitialState, gameReducer } from "./game/gameReducer";
 import HeroStatus from "./components/HeroStatus";
+import EnemyCard from "./components/EnemyCard";
 
 function App() {
   const [state, dispatch] = useReducer(gameReducer, undefined, createInitialState);
@@ -35,7 +36,7 @@ function App() {
       <ul>
         {enemies.map((enemy) => (
           <li key={enemy.name}>
-            <CharacterStatus character={enemy} />
+            <EnemyCard enemy={enemy} />
           </li>
         ))}
       </ul>
