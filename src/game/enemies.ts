@@ -1,5 +1,6 @@
 import type { Character, CharacterOptions } from "./types";
 import { createCharacter } from "./characters";
+import enemiesData from "../data/enemies.json";
 
 function isCharacterOptions(value: unknown): value is CharacterOptions {
     return (
@@ -17,4 +18,8 @@ export function parseEnemies(data: unknown): Character[] {
         throw new Error("enemies.json は配列で書いてください");
     }
     return data.filter(isCharacterOptions).map(createCharacter);
+}
+
+export function createEnemies(): Character[] {
+    return parseEnemies(enemiesData);
 }
