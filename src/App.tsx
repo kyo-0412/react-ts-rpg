@@ -1,4 +1,4 @@
-import { useReducer } from "react";
+import { useEffect, useReducer, useRef } from "react";
 import CharacterStatus from "./components/CharacterStatus";
 import { attack, fire, cure } from "./game/skills";
 import { createInitialState, gameReducer } from "./game/gameReducer";
@@ -9,6 +9,16 @@ function App() {
   const isWin = enemies.every((enemy) => enemy.hp <= 0);
   const isLose = hero.hp <= 0;
   const isGameOver = isWin || isLose;
+
+  const logRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    const element = logRef.current;
+    if (element === null) {
+      return;
+    }
+    element.scrollTop = element.scrollHeight;
+  }, [log]);
 
   return (
     <main>
@@ -30,7 +40,7 @@ function App() {
         ))}
       </ul>
       <h2>バトルログ</h2>
-      <ul>
+      <ul ref={logRef} style={{ maxHeight: 200, overflowY: "auto" }}>
         {log.map((message, index) => (
           <li key={index}>{message}</li>
         ))}
