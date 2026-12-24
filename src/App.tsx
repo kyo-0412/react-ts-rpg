@@ -1,8 +1,9 @@
-import { useEffect, useReducer, useRef } from "react";
+import { useReducer } from "react";
 import { createInitialState, gameReducer } from "./game/gameReducer";
 import HeroStatus from "./components/HeroStatus";
 import EnemyCard from "./components/EnemyCard";
 import CommandMenu from "./components/CommandMenu";
+import BattleLog from "./components/BattleLog";
 
 function App() {
   const [state, dispatch] = useReducer(gameReducer, undefined, createInitialState);
@@ -10,16 +11,6 @@ function App() {
   const isWin = enemies.every((enemy) => enemy.hp <= 0);
   const isLose = hero.hp <= 0;
   const isGameOver = isWin || isLose;
-
-  const logRef = useRef<HTMLUListElement>(null);
-
-  useEffect(() => {
-    const element = logRef.current;
-    if (element === null) {
-      return;
-    }
-    element.scrollTop = element.scrollHeight;
-  }, [log]);
 
   return (
     <main className="min-h-screen bg-night font-pixel text-white p-4 md:p-6">
@@ -41,12 +32,7 @@ function App() {
           </li>
         ))}
       </ul>
-      <h2>バトルログ</h2>
-      <ul ref={logRef} style={{ maxHeight: 200, overflowY: "auto" }}>
-        {log.map((message, index) => (
-          <li key={index}>{message}</li>
-        ))}
-      </ul>
+      <BattleLog log={log} />
     </main>
   );
 }
