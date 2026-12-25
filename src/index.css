@@ -4,3 +4,7 @@
   --font-pixel: "DotGothic16", monospace;
   --color-night: #05050f;
 }
+
+body {
+  background-color: var(--color-night);
+}
